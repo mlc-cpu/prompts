@@ -26,7 +26,9 @@ fi
 git push -q origin main
 want=$(grep -o 'name="build" content="[0-9a-f]*"' docs/index.html)
 for _ in $(seq 1 24); do
-  if curl -fsS "$SITE?t=$(date +%s)" 2>/dev/null | grep -qF "$want"; then echo "사이트 반영 확인: $SITE"; exit 0; fi
+  # 파이프로 grep -q에 넘기면 curl이 끊겨 실패로 잡히므로 먼저 다 받는다
+  page=$(curl -fsS "$SITE?t=$(date +%s)" 2>/dev/null || true)
+  if [[ "$page" == *"$want"* ]]; then echo "사이트 반영 확인: $SITE"; exit 0; fi
   sleep 5
 done
 echo "올렸지만 사이트에서 새 내용을 확인하지 못했습니다: $SITE"; exit 1
