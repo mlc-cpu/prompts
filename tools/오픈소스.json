@@ -1,0 +1,213 @@
+[
+ {
+  "이름": "founder-skill",
+  "판정": "먼저 써볼 것",
+  "용도": "사업 아이디어를 돈 쓰기 전에 시험. 이사회, 가상 구매자, 가격, 손익 계산",
+  "이유": "구매자 역할을 맡은 AI들에게 아이디어를 물어봅니다. 실제 고객 조사를 대신하지는 못합니다. 구매자 100명이 기본이라 사용량이 크니 --quick(20명)으로 시작하세요.",
+  "라이선스": "MIT",
+  "별": "7.1천",
+  "주소": "https://github.com/Jakeschincariol/founder-skill",
+  "설치": [
+   "claude plugin marketplace add Jakeschincariol/founder-skill",
+   "claude plugin install founder-skill@founder-skill"
+  ],
+  "사용": "/founder-skill:founder-board 아이디어 설명",
+  "별기준": "2026-12-25"
+ },
+ {
+  "이름": "Elephant & Goldfish (Google)",
+  "판정": "먼저 써볼 것",
+  "용도": "기획서나 문서를 대화 내용을 모르는 검토자에게 따로 검토시키기",
+  "이유": "쓴 사람의 설명을 못 들은 검토자가 읽어야 빠진 내용이 드러납니다. 소프트웨어 기획서에 가장 잘 맞습니다.",
+  "라이선스": "Apache-2.0",
+  "별": "2.8만",
+  "주소": "https://github.com/google/elephant-goldfish-model",
+  "설치": [
+   "claude plugin marketplace add google/elephant-goldfish-model",
+   "claude plugin install egm@egm"
+  ],
+  "사용": "/egm:egm-review-loop 문서 경로",
+  "별기준": "2026-12-25"
+ },
+ {
+  "이름": "fluent-korean",
+  "판정": "먼저 써볼 것",
+  "용도": "Claude Code의 한국어 설명을 뜻이 분명한 문장으로",
+  "이유": "실행 코드 없이 글쓰기 지침만 들어 있어 부담이 적습니다. 설치 후 출력 스타일에서 골라야 적용됩니다.",
+  "라이선스": "MIT",
+  "별": "1.6천",
+  "주소": "https://github.com/snflkd/fluent-korean",
+  "설치": [
+   "claude plugin marketplace add snflkd/fluent-korean",
+   "claude plugin install fluent-korean@fluent-korean"
+  ],
+  "사용": "설정의 출력 스타일(output style)에서 fluent-korean 선택",
+  "별기준": "2026-12-25"
+ },
+ {
+  "이름": "SkillSpector (NVIDIA)",
+  "판정": "필요할 때",
+  "용도": "남이 만든 스킬을 설치하기 전에 위험한 내용이 있는지 검사",
+  "이유": "스킬을 계속 추가한다면 유용합니다. --no-llm으로 돌려도 패키지 이름과 버전은 OSV.dev로 전송될 수 있습니다.",
+  "라이선스": "Apache-2.0",
+  "별": "3.1만",
+  "주소": "https://github.com/NVIDIA/SkillSpector",
+  "설치": [
+   "brew install uv",
+   "uv tool install --python 3.13 skillspector"
+  ],
+  "사용": "skillspector scan 스킬폴더 --no-llm",
+  "별기준": "2026-12-25"
+ },
+ {
+  "이름": "MarkItDown (Microsoft)",
+  "판정": "필요할 때",
+  "용도": "PDF, 워드, 엑셀, 파워포인트를 AI가 읽기 쉬운 글로 바꾸기",
+  "이유": "문서를 많이 넣을 때 편합니다. 한글(HWP) 파일은 k-skill의 hwp 스킬이 따로 있습니다.",
+  "라이선스": "MIT",
+  "별": "20만",
+  "주소": "https://github.com/microsoft/markitdown",
+  "설치": [
+   "brew install uv",
+   "uv tool install 'markitdown[all]'"
+  ],
+  "사용": "markitdown 문서.pdf -o 문서.md",
+  "별기준": "2026-12-25"
+ },
+ {
+  "이름": "prompt-master",
+  "판정": "필요할 때",
+  "용도": "미드저니, 영상 AI, ChatGPT 등 다른 AI에 넣을 프롬프트 써 주기",
+  "이유": "도구마다 다른 요령을 반영합니다. Claude에게 직접 부탁할 때는 필요 없습니다.",
+  "라이선스": "MIT",
+  "별": "1.7만",
+  "주소": "https://github.com/nidhinjs/prompt-master",
+  "설치": [
+   "git clone https://github.com/nidhinjs/prompt-master ~/.claude/skills/prompt-master"
+  ],
+  "사용": "/prompt-master 미드저니용으로 …",
+  "별기준": "2026-12-25"
+ },
+ {
+  "이름": "promptfoo",
+  "판정": "필요할 때",
+  "용도": "같은 프롬프트 여러 개를 시험해 점수로 비교",
+  "이유": "직접 만든 서비스 안에 들어가는 프롬프트를 바꿀 때 씁니다. 개발 작업이 필요하고 API 비용이 듭니다.",
+  "라이선스": "MIT",
+  "별": "2.9만",
+  "주소": "https://github.com/promptfoo/promptfoo",
+  "설치": [
+   "npx promptfoo@latest init"
+  ],
+  "사용": "npx promptfoo@latest eval",
+  "별기준": "2026-12-25"
+ },
+ {
+  "이름": "im-not-ai",
+  "판정": "필요할 때",
+  "용도": "AI가 쓴 티가 나는 한글 다듬기",
+  "이유": "한국어 번역투와 AI 특유의 표현을 고칩니다. 웹사이트에는 비공개 내용을 넣지 마세요.",
+  "라이선스": "MIT",
+  "별": "7.2천",
+  "주소": "https://github.com/epoko77-ai/im-not-ai",
+  "설치": [
+   "claude plugin marketplace add epoko77-ai/im-not-ai",
+   "claude plugin install humanize-korean@im-not-ai"
+  ],
+  "사용": "/humanize-korean 또는 imnotai.kr",
+  "별기준": "2026-12-25"
+ },
+ {
+  "이름": "prompts.chat",
+  "판정": "둘러볼 곳",
+  "용도": "사용자들이 올린 공개 프롬프트 모음",
+  "이유": "프롬프트는 CC0라 자유롭게 쓸 수 있지만 품질 차이가 큽니다.",
+  "라이선스": "CC0 (프롬프트)",
+  "별": "18만",
+  "주소": "https://prompts.chat",
+  "설치": [],
+  "사용": ""
+ },
+ {
+  "이름": "Fabric",
+  "판정": "둘러볼 곳",
+  "용도": "요약, 분석, 글쓰기용 프롬프트 260여 개",
+  "이유": "extract_wisdom, analyze_claims, create_prd가 볼 만합니다. 오래된 말투의 프롬프트도 섞여 있어 설치보다 골라 읽기를 권합니다.",
+  "라이선스": "MIT",
+  "별": "4.5만",
+  "주소": "https://github.com/danielmiessler/Fabric/tree/main/data/patterns",
+  "설치": [],
+  "사용": "",
+  "별기준": "2026-12-25"
+ },
+ {
+  "이름": "Claude Opus 5.6 영상 모음",
+  "판정": "둘러볼 곳",
+  "용도": "3D·영상 작품과 제작자가 쓴 프롬프트",
+  "이유": "120편 중 46편에 프롬프트가 있습니다. 프롬프트의 권리는 각 제작자에게 있습니다.",
+  "라이선스": "제작자별",
+  "별": "3",
+  "주소": "https://github.com/JackChen-me/awesome-claude-opus-5.6-videos",
+  "설치": [],
+  "사용": "",
+  "별기준": "2026-12-25"
+ },
+ {
+  "이름": "와튼 AI 연구소 프롬프트",
+  "판정": "둘러볼 곳",
+  "용도": "협상 연습, 반대 의견, 팀 규칙, 사후 검토",
+  "이유": "대학에서 만든 역할극·코칭용 프롬프트입니다. 출처를 밝히면 쓸 수 있습니다.",
+  "라이선스": "CC BY 4.0",
+  "별": "",
+  "주소": "https://gail.wharton.upenn.edu/prompt-library/",
+  "설치": [],
+  "사용": ""
+ },
+ {
+  "이름": "Thariq의 모르는 것 찾기 가이드",
+  "판정": "둘러볼 곳",
+  "용도": "Claude에게 부탁하기 전에 내가 모르는 것을 찾는 방법",
+  "이유": "Anthropic 공식 블로그 글입니다. 이 모음의 여러 프롬프트가 여기서 나왔습니다.",
+  "라이선스": "글",
+  "별": "",
+  "주소": "https://claude.com/resources/articles/a-field-guide-to-claude-fable-finding-your-unknowns",
+  "설치": [],
+  "사용": ""
+ },
+ {
+  "이름": "gstack",
+  "판정": "지금은 안 깔아도 됨",
+  "용도": "개발 검토와 배포 절차",
+  "이유": "제작자의 공개 평가에서 여러 스킬이 그냥 부탁하는 것과 비기거나 져서 삭제됐습니다. 현재 버전은 아직 측정 전이라고 밝힙니다.",
+  "라이선스": "MIT",
+  "별": "15만",
+  "주소": "https://github.com/garrytan/gstack",
+  "설치": [],
+  "사용": "",
+  "별기준": "2026-12-25"
+ },
+ {
+  "이름": "pm-skills (phuryn)",
+  "판정": "지금은 안 깔아도 됨",
+  "용도": "제품 기획 스킬 72개",
+  "이유": "스킬이 많아 고르기 어렵습니다. 기획서 하나가 필요하다면 이 모음의 프롬프트로 충분합니다.",
+  "라이선스": "MIT",
+  "별": "2.9만",
+  "주소": "https://github.com/phuryn/pm-skills",
+  "설치": [],
+  "사용": "",
+  "별기준": "2026-12-25"
+ },
+ {
+  "이름": "Product-Manager-Skills (Dean Peters)",
+  "판정": "지금은 안 깔아도 됨",
+  "용도": "제품 관리자용 분석 틀",
+  "이유": "회사 안에서 쓰는 것은 허용되지만 판매하는 상품이나 유료 교육에 넣을 수 없습니다.",
+  "라이선스": "CC BY-NC-SA 4.0",
+  "별": "8.5천",
+  "주소": "https://github.com/deanpeters/Product-Manager-Skills",
+  "설치": [],
+  "사용": "",
+  "별기준": "2026-12-25"
+ }
+]
