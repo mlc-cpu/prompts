@@ -25,8 +25,8 @@ if git diff --cached --quiet; then echo "바뀐 내용이 없습니다"; else
 fi
 git push -q origin main
 want=$(grep -o 'name="build" content="[0-9a-f]*"' docs/index.html)
-for _ in $(seq 1 40); do
+for _ in $(seq 1 24); do
   if curl -fsS "$SITE?t=$(date +%s)" 2>/dev/null | grep -qF "$want"; then echo "사이트 반영 확인: $SITE"; exit 0; fi
-  sleep 10
+  sleep 5
 done
 echo "올렸지만 사이트에서 새 내용을 확인하지 못했습니다: $SITE"; exit 1
